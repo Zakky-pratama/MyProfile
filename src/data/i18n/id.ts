@@ -22,6 +22,7 @@ export const id: Dictionary = {
     linkedinProfileLabel: "Kunjungi profil LinkedIn",
     instagramProfileLabel: "Kunjungi profil Instagram",
     emailContactLabel: "Kirim email ke muhzapra7806@gmail.com",
+    dismissNotification: "Tutup notifikasi",
   },
   nav: {
     home: "Home",
@@ -81,13 +82,79 @@ export const id: Dictionary = {
       "Catatan kronologis proyek dan peran organisasi yang dijalani.",
     viewRepository: "Lihat Repositori",
   },
-  upcoming: {
-    guestbookHeading: "Guestbook",
-    guestbookStatus:
-      "[Hadir di Phase 4] Buku tamu publik dengan login GitHub dan Google akan dibangun di bagian ini.",
-    contactHeading: "Contact",
-    contactStatus:
-      "[Hadir di Phase 4] Formulir kontak email langsung akan dibangun di bagian ini.",
+  guestbook: {
+    heading: "Guestbook",
+    subheading:
+      "Tinggalkan pesan atau sapaan singkat. Daftar pesan tampil untuk publik; masuk via GitHub atau Google untuk menulis pesan.",
+    authPrompt:
+      "Masuk menggunakan akun GitHub atau Google untuk menulis pesan di guestbook.",
+    signInGithub: "Masuk dengan GitHub",
+    signInGoogle: "Masuk dengan Google",
+    signOut: "Keluar",
+    signedInAs: "Masuk sebagai",
+    adminBadge: "Admin",
+    messageLabel: "Pesan",
+    messagePlaceholder: "Tulis pesanmu di sini (maksimal 500 karakter)...",
+    characterLimitLabel: "karakter",
+    submitButton: "Kirim Pesan",
+    submittingButton: "Mengirim...",
+    loadingState: "Memuat pesan guestbook...",
+    emptyState:
+      "Belum ada pesan guestbook. Masuk di panel sebelah kiri untuk meninggalkan pesan pertama.",
+    errorState:
+      "Gagal memuat pesan guestbook saat ini. Silakan coba lagi.",
+    notConfiguredState:
+      "Database Guestbook belum terhubung. Lengkapi environment variables Supabase di .env.local untuk mengaktifkannya.",
+    retryButton: "Coba Lagi",
+    deleteLabel: "Hapus pesan dari",
+    deletingLabel: "Menghapus...",
+    submitSuccess: "Pesan guestbook kamu berhasil dikirim.",
+    deleteSuccess: "Pesan guestbook berhasil dihapus.",
+    authCallbackError:
+      "Proses login belum selesai. Silakan coba masuk kembali.",
+    errors: {
+      empty: "Harap tulis pesan terlebih dahulu sebelum mengirim.",
+      tooLong: "Pesan maksimal 500 karakter.",
+      submitFailed: "Gagal menyimpan pesan. Silakan coba lagi.",
+      deleteFailed: "Gagal menghapus pesan ini. Silakan coba lagi.",
+      authFailed: "Gagal memulai login OAuth. Silakan coba lagi.",
+    },
+  },
+  contact: {
+    heading: "Contact",
+    subheading:
+      "Kirim pesan langsung ke email saya untuk kolaborasi proyek, peluang kerja, atau diskusi lainnya.",
+    directChannelsTitle: "Kontak Langsung",
+    nameLabel: "Nama",
+    namePlaceholder: "Nama Anda",
+    emailLabel: "Email",
+    emailPlaceholder: "email@example.com",
+    subjectLabel: "Subjek",
+    subjects: {
+      project_collaboration: "Project Collaboration",
+      job_opportunity: "Job Opportunity",
+      general_inquiry: "General Inquiry",
+    },
+    messageLabel: "Pesan",
+    messagePlaceholder: "Tulis pesan atau detail kebutuhan kamu di sini...",
+    submitButton: "Kirim Pesan",
+    submittingButton: "Mengirim...",
+    successToast:
+      "Pesanmu sudah terkirim langsung ke inbox email saya. Terima kasih telah menghubungi.",
+    errorToast: "Gagal mengirim pesan. Silakan coba beberapa saat lagi.",
+    rateLimitedToast:
+      "Terlalu banyak pengiriman pesan dari koneksi ini. Silakan tunggu beberapa menit lalu coba lagi.",
+    notConfiguredToast:
+      "Layanan email belum dikonfigurasi. Isi RESEND_API_KEY dan CONTACT_RECEIVER_EMAIL di .env.local.",
+    errors: {
+      nameTooShort: "Nama minimal terdiri dari 2 karakter.",
+      nameTooLong: "Nama maksimal 100 karakter.",
+      invalidEmail: "Masukkan alamat email yang valid (contoh: email@example.com).",
+      emailTooLong: "Email maksimal 254 karakter.",
+      invalidSubject: "Pilih subjek yang tersedia.",
+      messageTooShort: "Pesan minimal terdiri dari 10 karakter.",
+      messageTooLong: "Pesan maksimal 2000 karakter.",
+    },
   },
   footer: {
     tagline: "Mari bangun sesuatu yang jelas dan bermanfaat bersama.",

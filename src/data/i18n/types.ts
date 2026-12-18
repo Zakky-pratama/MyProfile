@@ -19,6 +19,7 @@ export interface Dictionary {
     linkedinProfileLabel: string;
     instagramProfileLabel: string;
     emailContactLabel: string;
+    dismissNotification: string;
   };
   nav: {
     home: string;
@@ -72,11 +73,69 @@ export interface Dictionary {
     subheading: string;
     viewRepository: string;
   };
-  upcoming: {
-    guestbookHeading: string;
-    guestbookStatus: string;
-    contactHeading: string;
-    contactStatus: string;
+  guestbook: {
+    heading: string;
+    subheading: string;
+    authPrompt: string;
+    signInGithub: string;
+    signInGoogle: string;
+    signOut: string;
+    signedInAs: string;
+    adminBadge: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    characterLimitLabel: string;
+    submitButton: string;
+    submittingButton: string;
+    loadingState: string;
+    emptyState: string;
+    errorState: string;
+    notConfiguredState: string;
+    retryButton: string;
+    deleteLabel: string;
+    deletingLabel: string;
+    submitSuccess: string;
+    deleteSuccess: string;
+    authCallbackError: string;
+    errors: {
+      empty: string;
+      tooLong: string;
+      submitFailed: string;
+      deleteFailed: string;
+      authFailed: string;
+    };
+  };
+  contact: {
+    heading: string;
+    subheading: string;
+    directChannelsTitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    subjectLabel: string;
+    subjects: {
+      project_collaboration: string;
+      job_opportunity: string;
+      general_inquiry: string;
+    };
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitButton: string;
+    submittingButton: string;
+    successToast: string;
+    errorToast: string;
+    rateLimitedToast: string;
+    notConfiguredToast: string;
+    errors: {
+      nameTooShort: string;
+      nameTooLong: string;
+      invalidEmail: string;
+      emailTooLong: string;
+      invalidSubject: string;
+      messageTooShort: string;
+      messageTooLong: string;
+    };
   };
   footer: {
     tagline: string;

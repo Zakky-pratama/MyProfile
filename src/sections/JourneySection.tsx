@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { journeyItems } from "@/data/journey";
 
@@ -15,7 +16,7 @@ export function JourneySection() {
       className="border-t border-sage-surface/40"
     >
       <div className="mx-auto max-w-6xl px-lg py-3xl md:py-section">
-        <div className="max-w-2xl">
+        <MotionReveal className="max-w-2xl">
           <h2
             id="journey-heading"
             className="font-display text-headline-lg-mobile text-forest-ink md:text-headline-lg"
@@ -25,16 +26,17 @@ export function JourneySection() {
           <p className="mt-sm max-w-prose text-pretty font-body text-body-md text-on-surface-muted">
             {t.journey.subheading}
           </p>
-        </div>
+        </MotionReveal>
 
         <ol className="relative ml-2 mt-xl space-y-lg border-l-2 border-sage-surface/50 pl-lg md:pl-xl">
-          {journeyItems.map((item) => (
+          {journeyItems.map((item, index) => (
             <li key={item.id} className="relative">
               <span
                 aria-hidden="true"
                 className="absolute -left-lg top-6 h-3 w-3 -translate-x-1/2 rounded-full bg-teal-accent ring-4 ring-mint-canvas md:-left-xl"
               />
 
+              <MotionReveal delay={index * 0.07}>
               <article className="rounded-2xl border border-sage-surface/40 bg-card-white p-lg">
                 <div className="flex flex-wrap items-center gap-sm">
                   <span className="rounded-full bg-mint-canvas px-3 py-1 font-mono text-mono-sm tabular-nums text-forest-ink">
@@ -97,6 +99,7 @@ export function JourneySection() {
                   </div>
                 ) : null}
               </article>
+              </MotionReveal>
             </li>
           ))}
         </ol>

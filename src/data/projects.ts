@@ -4,8 +4,7 @@ export const projects: Project[] = [
   {
     id: "studiorent",
     slug: "studiorent",
-    // [TODO] Save a 16:9 .webp image in public/images/ and set e.g. "/images/project-studiorent.webp".
-    thumbnail: "",
+    thumbnail: "/images/project-studiorent.webp",
     techStack: ["Laravel", "React.js", "MySQL", "SQLite"],
     category: {
       en: "Full-Stack Web App",
@@ -20,23 +19,23 @@ export const projects: Project[] = [
       id: "Sistem manajemen sewa studio dan alat musik berbasis web menggunakan Laravel, React.js, MySQL, dan SQLite.",
     },
     problem: {
-      en: "[TODO: Describe the real problem StudioRent solves (e.g., manual scheduling conflicts, equipment inventory tracking, or booking transparency).]",
-      id: "[TODO: Jelaskan permasalahan nyata yang diselesaikan StudioRent (misalnya konflik jadwal manual, pelacakan stok alat, atau pencatatan booking).]",
+      en: "Manual tracking of studio and music gear rentals often causes stock discrepancies, billing mistakes, and slow monitoring of active rentals.",
+      id: "Pencatatan sewa studio dan alat musik yang masih manual rawan memicu selisih stok, salah hitung biaya durasi, dan menyulitkan pemantauan alat yang sedang disewa.",
     },
     solution: {
-      en: "[TODO: Describe the technical solution you implemented in StudioRent using Laravel, React.js, and relational databases.]",
-      id: "[TODO: Jelaskan solusi teknis yang dibangun di StudioRent menggunakan Laravel, React.js, dan database relasional.]",
+      en: "Built StudioRent with a Laravel 12 REST API and React.js frontend to automate catalog browsing, transactions, and stock sync. Available in both MySQL and portable SQLite setups.",
+      id: "Membangun StudioRent dengan REST API Laravel 12 dan antarmuka React.js untuk mengotomatisasi katalog, pencatatan transaksi, serta sinkronisasi stok. Tersedia versi MySQL dan SQLite yang portabel.",
     },
     highlights: {
       en: [
-        "[TODO: Key feature or architecture highlight 1]",
-        "[TODO: Key feature or architecture highlight 2]",
-        "[TODO: Key feature or architecture highlight 3]",
+        "Public catalog with search, category filters, and an automated rental cost estimator.",
+        "Role-based access separating Admin and Staff via Sanctum authentication.",
+        "Multi-item rental orders with automatic stock updates and a KPI dashboard.",
       ],
       id: [
-        "[TODO: Fitur utama atau poin arsitektur 1]",
-        "[TODO: Fitur utama atau poin arsitektur 2]",
-        "[TODO: Fitur utama atau poin arsitektur 3]",
+        "Katalog publik dengan pencarian, filter kategori, dan kalkulator estimasi biaya sewa.",
+        "Hak akses terpisah untuk Admin dan Petugas menggunakan autentikasi Sanctum.",
+        "Transaksi sewa multi-item dengan pembaruan stok otomatis dan ringkasan KPI dashboard.",
       ],
     },
     githubUrl: "https://github.com/Zakky-pratama/StudioRent",
@@ -46,8 +45,7 @@ export const projects: Project[] = [
   {
     id: "app-perpustakaan",
     slug: "app-perpustakaan",
-    // [TODO] Save a 16:9 .webp image in public/images/ and set e.g. "/images/project-perpustakaan.webp".
-    thumbnail: "",
+    thumbnail: "/images/project-perpustakaan.webp",
     techStack: ["Laravel", "MySQL"],
     category: {
       en: "Academic Web App",
@@ -62,23 +60,23 @@ export const projects: Project[] = [
       id: "Sistem Perpustakaan Digital Kampus berbasis Laravel 12 dan MySQL.",
     },
     problem: {
-      en: "[TODO: Describe the campus library workflow problem addressed by app-perpustakaan.]",
-      id: "[TODO: Jelaskan permasalahan pengelolaan perpustakaan kampus yang diselesaikan oleh app-perpustakaan.]",
+      en: "Managing book catalogs, member records, and tracking loan and return statuses in a campus library was manual and prone to data inconsistencies.",
+      id: "Pengelolaan katalog buku, data anggota, serta pelacakan status peminjaman dan pengembalian di perpustakaan kampus masih manual dan rawan tidak sinkron.",
     },
     solution: {
-      en: "[TODO: Describe how Laravel 12 and MySQL were structured to solve borrowing, catalog search, and member management.]",
-      id: "[TODO: Jelaskan bagaimana Laravel 12 dan MySQL dirancang untuk mengelola peminjaman, katalog buku, dan data anggota.]",
+      en: "A Laravel 12 and MySQL web application that centralizes CRUD operations for books, categories, members, and loan transactions with role-based access control (Admin & Staff).",
+      id: "Aplikasi web berbasis Laravel 12 dan MySQL yang memusatkan manajemen CRUD buku, kategori, anggota, dan transaksi peminjaman dengan hak akses berbasis role (Admin & Petugas).",
     },
     highlights: {
       en: [
-        "[TODO: Key feature or architecture highlight 1]",
-        "[TODO: Key feature or architecture highlight 2]",
-        "[TODO: Key feature or architecture highlight 3]",
+        "Role-based authentication (Admin & Staff)",
+        "Internal REST API consumption (/api/stats & /api/loans)",
+        "Multi-book loan transactions & custom pagination",
       ],
       id: [
-        "[TODO: Fitur utama atau poin arsitektur 1]",
-        "[TODO: Fitur utama atau poin arsitektur 2]",
-        "[TODO: Fitur utama atau poin arsitektur 3]",
+        "Autentikasi berbasis role (Admin & Petugas)",
+        "Konsumsi REST API internal (/api/stats & /api/loans)",
+        "Transaksi peminjaman multi-buku & pagination kustom",
       ],
     },
     githubUrl: "https://github.com/Zakky-pratama/app-perpustakaan",

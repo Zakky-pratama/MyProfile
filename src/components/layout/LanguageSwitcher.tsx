@@ -1,12 +1,17 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface LanguageSwitcherProps {
   className?: string;
+  layoutIdPrefix?: string;
 }
 
-export function LanguageSwitcher({ className = "" }: LanguageSwitcherProps) {
+export function LanguageSwitcher({
+  className = "",
+  layoutIdPrefix = "lang",
+}: LanguageSwitcherProps) {
   const { locale, setLocale, t } = useLanguage();
 
   return (
@@ -20,26 +25,43 @@ export function LanguageSwitcher({ className = "" }: LanguageSwitcherProps) {
         onClick={() => setLocale("en")}
         aria-pressed={locale === "en"}
         aria-label={t.a11y.switchToEnglish}
-        className={`min-h-[44px] min-w-[44px] rounded-full px-3 font-body text-label-lg transition-colors duration-200 ${
+        className={`relative min-h-[44px] min-w-[44px] rounded-full px-3 font-body text-label-lg transition-colors duration-200 ${
           locale === "en"
-            ? "bg-teal-accent text-card-white"
+            ? "text-card-white"
             : "text-on-surface-muted hover:text-forest-ink"
         }`}
       >
-        EN
+        {locale === "en" ? (
+          <motion.span
+            layoutId={`${layoutIdPrefix}-active-pill`}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full bg-teal-accent"
+          />
+        ) : null}
+        <span className="relative z-10">EN</span>
       </button>
+
       <button
         type="button"
         onClick={() => setLocale("id")}
         aria-pressed={locale === "id"}
         aria-label={t.a11y.switchToIndonesian}
-        className={`min-h-[44px] min-w-[44px] rounded-full px-3 font-body text-label-lg transition-colors duration-200 ${
+        className={`relative min-h-[44px] min-w-[44px] rounded-full px-3 font-body text-label-lg transition-colors duration-200 ${
           locale === "id"
-            ? "bg-teal-accent text-card-white"
+            ? "text-card-white"
             : "text-on-surface-muted hover:text-forest-ink"
         }`}
       >
-        ID
+        {locale === "id" ? (
+          <motion.span
+            layoutId={`${layoutIdPrefix}-active-pill`}
+            transition={{ type: "spring", stiffness: 380, damping: 28 }}
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full bg-teal-accent"
+          />
+        ) : null}
+        <span className="relative z-10">ID</span>
       </button>
     </div>
   );

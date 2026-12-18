@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ArrowUpRight, ExternalLink, ImageIcon } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { GitHubIcon } from "@/components/ui/SocialIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import { projects } from "@/data/projects";
@@ -24,7 +25,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       className="border-t border-sage-surface/40"
     >
       <div className="mx-auto max-w-6xl px-lg py-3xl md:py-section">
-        <div className="max-w-2xl">
+        <MotionReveal className="max-w-2xl">
           <h2
             id="projects-heading"
             className="font-display text-headline-lg-mobile text-forest-ink md:text-headline-lg"
@@ -34,7 +35,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           <p className="mt-sm max-w-prose text-pretty font-body text-body-md text-on-surface-muted">
             {t.projects.subheading}
           </p>
-        </div>
+        </MotionReveal>
 
         {projects.length === 0 ? (
           <p className="mt-xl rounded-2xl border border-sage-surface/40 bg-card-white p-lg font-body text-body-md text-on-surface-muted">
@@ -42,12 +43,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </p>
         ) : (
           <div className="mt-xl grid grid-cols-1 items-stretch gap-lg md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => {
+            {projects.map((project, index) => {
               const hasLiveUrl = Boolean(project.liveUrl?.trim());
               return (
-                <article
+                <MotionReveal
                   key={project.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-sage-surface/40 bg-card-white transition-all duration-200 hover:-translate-y-1 hover:border-teal-accent hover:shadow-lg has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-teal-accent has-[button:focus-visible]:ring-offset-2"
+                  delay={index * 0.07}
+                  className="flex"
+                >
+                <article
+                  className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-sage-surface/40 bg-card-white transition-all duration-200 hover:-translate-y-1 hover:border-teal-accent hover:shadow-lg has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-teal-accent has-[button:focus-visible]:ring-offset-2"
                 >
                   <div>
                     <div className="relative aspect-video w-full overflow-hidden bg-surface-container-low">
@@ -144,6 +149,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     ) : null}
                   </div>
                 </article>
+                </MotionReveal>
               );
             })}
           </div>

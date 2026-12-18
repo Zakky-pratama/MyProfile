@@ -122,7 +122,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-sm">
             <div className="hidden md:block">
-              <LanguageSwitcher />
+              <LanguageSwitcher layoutIdPrefix="desktop" />
             </div>
 
             <button

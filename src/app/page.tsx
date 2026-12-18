@@ -6,6 +6,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { ProjectCaseStudyModal } from "@/components/modals/ProjectCaseStudyModal";
 import { useLanguage } from "@/context/LanguageContext";
 import { AboutSection } from "@/sections/AboutSection";
+import { ContactSection } from "@/sections/ContactSection";
+import { GuestbookSection } from "@/sections/GuestbookSection";
 import { HeroSection } from "@/sections/HeroSection";
 import { JourneySection } from "@/sections/JourneySection";
 import { ProjectsSection } from "@/sections/ProjectsSection";
@@ -54,42 +56,8 @@ export default function HomePage() {
           <SkillsSection />
           <ProjectsSection onSelectProject={handleSelectProject} />
           <JourneySection />
-
-          <section
-            id="guestbook"
-            aria-labelledby="guestbook-heading"
-            className="border-t border-sage-surface/40"
-          >
-            <div className="mx-auto max-w-6xl px-lg py-3xl md:py-section">
-              <h2
-                id="guestbook-heading"
-                className="font-display text-headline-lg-mobile text-forest-ink md:text-headline-lg"
-              >
-                {t.upcoming.guestbookHeading}
-              </h2>
-              <p className="mt-md max-w-prose rounded-2xl border border-sage-surface/40 bg-card-white p-lg text-pretty font-body text-body-md text-on-surface-muted">
-                {t.upcoming.guestbookStatus}
-              </p>
-            </div>
-          </section>
-
-          <section
-            id="contact"
-            aria-labelledby="contact-heading"
-            className="border-t border-sage-surface/40"
-          >
-            <div className="mx-auto max-w-6xl px-lg py-3xl md:py-section">
-              <h2
-                id="contact-heading"
-                className="font-display text-headline-lg-mobile text-forest-ink md:text-headline-lg"
-              >
-                {t.upcoming.contactHeading}
-              </h2>
-              <p className="mt-md max-w-prose rounded-2xl border border-sage-surface/40 bg-card-white p-lg text-pretty font-body text-body-md text-on-surface-muted">
-                {t.upcoming.contactStatus}
-              </p>
-            </div>
-          </section>
+          <GuestbookSection />
+          <ContactSection />
         </main>
 
         <Footer />

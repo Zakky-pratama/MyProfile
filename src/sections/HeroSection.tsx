@@ -1,8 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileConfig } from "@/data/profile";
+
+const SNAPPY_SPRING = {
+  type: "spring",
+  stiffness: 380,
+  damping: 28,
+} as const;
 
 export function HeroSection() {
   const { t } = useLanguage();
@@ -14,7 +21,12 @@ export function HeroSection() {
       className="mx-auto max-w-6xl px-lg py-3xl md:py-section"
     >
       <div className="grid grid-cols-1 items-center gap-2xl lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 220, damping: 26 }}
+          className="lg:col-span-7"
+        >
           <h1
             id="hero-heading"
             className="text-balance font-display text-display-lg-mobile text-forest-ink md:text-display-lg"
@@ -39,22 +51,36 @@ export function HeroSection() {
           </p>
 
           <div className="mt-xl flex flex-wrap items-center gap-md">
-            <a
+            <motion.a
               href="#projects"
+              whileTap={{ scale: 0.98 }}
+              transition={SNAPPY_SPRING}
               className="inline-flex min-h-[44px] items-center justify-center gap-sm rounded-xl bg-teal-accent px-lg py-3 font-body text-label-lg text-card-white transition-colors duration-200 hover:bg-primary"
             >
               {t.hero.ctaProjects}
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="#contact"
+              whileTap={{ scale: 0.98 }}
+              transition={SNAPPY_SPRING}
               className="inline-flex min-h-[44px] items-center justify-center gap-sm rounded-xl border border-forest-ink bg-transparent px-lg py-3 font-body text-label-lg text-forest-ink transition-colors duration-200 hover:bg-forest-ink hover:text-mint-canvas"
             >
               {t.hero.ctaContact}
-            </a>
+            </motion.a>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="lg:col-span-5">
+        <motion.div
+          initial={{ opacity: 1, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            type: "spring",
+            stiffness: 220,
+            damping: 26,
+            delay: 0.08,
+          }}
+          className="lg:col-span-5"
+        >
           <div className="mx-auto w-full max-w-sm rounded-2xl bg-gradient-to-br from-sage-surface to-teal-accent p-sm shadow-sm lg:max-w-none">
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-surface-container-low">
               <Image
@@ -69,7 +95,7 @@ export function HeroSection() {
               />
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
