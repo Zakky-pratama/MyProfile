@@ -1,79 +1,105 @@
 "use client";
 
+import { useCallback, useRef, useState } from "react";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { ProjectCaseStudyModal } from "@/components/modals/ProjectCaseStudyModal";
 import { useLanguage } from "@/context/LanguageContext";
+import { AboutSection } from "@/sections/AboutSection";
+import { HeroSection } from "@/sections/HeroSection";
+import { JourneySection } from "@/sections/JourneySection";
+import { ProjectsSection } from "@/sections/ProjectsSection";
+import { SkillsSection } from "@/sections/SkillsSection";
+import type { Project } from "@/types/portfolio";
 
 export default function HomePage() {
-  const { locale, setLocale, t } = useLanguage();
+  const { t } = useLanguage();
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const modalTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleSelectProject = useCallback(
+    (project: Project, triggerElement: HTMLButtonElement) => {
+      modalTriggerRef.current = triggerElement;
+      setSelectedProject(project);
+    },
+    []
+  );
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
+
+  const isModalOpen = selectedProject !== null;
 
   return (
-    <div id="app-shell" className="min-h-screen bg-mint-canvas text-forest-ink">
-      <a href="#main-content" className="skip-link">
-        {t.a11y.skipToContent}
-      </a>
+    <>
+      <div
+        id="app-shell"
+        aria-hidden={isModalOpen}
+        className={`min-h-screen bg-mint-canvas text-forest-ink transition-all duration-200 ${
+          isModalOpen
+            ? "pointer-events-none select-none scale-[0.99] blur-[4px]"
+            : ""
+        }`}
+      >
+        <a href="#main-content" className="skip-link">
+          {t.a11y.skipToContent}
+        </a>
 
-      <header className="border-b border-sage-surface/40 bg-mint-canvas">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-lg py-md">
-          <span className="font-display text-title-lg text-forest-ink">
-            {t.meta.siteName}
-          </span>
+        <Navbar />
 
-          <div
-            role="group"
-            aria-label={t.a11y.languageSwitcherLabel}
-            className="inline-flex items-center rounded-full border border-sage-surface/40 bg-card-white p-1"
+        <main id="main-content" tabIndex={-1}>
+          <HeroSection />
+          <AboutSection />
+          <SkillsSection />
+          <ProjectsSection onSelectProject={handleSelectProject} />
+          <JourneySection />
+
+          <section
+            id="guestbook"
+            aria-labelledby="guestbook-heading"
+            className="border-t border-sage-surface/40"
           >
-            <button
-              type="button"
-              onClick={() => setLocale("en")}
-              aria-pressed={locale === "en"}
-              aria-label={t.a11y.switchToEnglish}
-              className={`min-h-[44px] min-w-[44px] rounded-full px-md py-xs font-body text-label-lg transition-colors duration-200 ${
-                locale === "en"
-                  ? "bg-teal-accent text-card-white"
-                  : "text-on-surface-muted hover:text-forest-ink"
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLocale("id")}
-              aria-pressed={locale === "id"}
-              aria-label={t.a11y.switchToIndonesian}
-              className={`min-h-[44px] min-w-[44px] rounded-full px-md py-xs font-body text-label-lg transition-colors duration-200 ${
-                locale === "id"
-                  ? "bg-teal-accent text-card-white"
-                  : "text-on-surface-muted hover:text-forest-ink"
-              }`}
-            >
-              ID
-            </button>
-          </div>
-        </div>
-      </header>
+            <div className="mx-auto max-w-6xl px-lg py-3xl md:py-section">
+              <h2
+                id="guestbook-heading"
+                className="font-display text-headline-lg-mobile text-forest-ink md:text-headline-lg"
+              >
+                {t.upcoming.guestbookHeading}
+              </h2>
+              <p className="mt-md max-w-prose rounded-2xl border border-sage-surface/40 bg-card-white p-lg text-pretty font-body text-body-md text-on-surface-muted">
+                {t.upcoming.guestbookStatus}
+              </p>
+            </div>
+          </section>
 
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-lg py-3xl md:py-section">
-        <section className="max-w-2xl rounded-2xl border border-sage-surface/40 bg-card-white p-lg md:p-2xl">
-          <p className="mb-sm font-mono text-mono-sm text-teal-accent">
-            {t.foundation.phaseLabel}
-          </p>
-          <h1 className="text-balance font-display text-display-lg-mobile text-forest-ink md:text-display-lg">
-            {t.foundation.heading}
-          </h1>
-          <p className="mt-md max-w-prose text-pretty text-body-lg text-on-surface-muted">
-            {t.foundation.summary}
-          </p>
-          <p className="mt-md font-mono text-mono-sm text-outline">
-            {t.foundation.activeLocaleLabel}
-          </p>
-          <p className="mt-lg border-t border-sage-surface/30 pt-md text-body-sm text-on-surface-muted">
-            {t.foundation.nextPhaseNote}
-          </p>
-          <p className="mt-sm text-body-sm text-outline">
-            {t.foundation.ownerPlaceholderNote}
-          </p>
-        </section>
-      </main>
-    </div>
+          <section
+            id="contact"
+            aria-labelledby="contact-heading"
+            className="border-t border-sage-surface/40"
+          >
+            <div className="mx-auto max-w-6xl px-lg py-3xl md:py-section">
+              <h2
+                id="contact-heading"
+                className="font-display text-headline-lg-mobile text-forest-ink md:text-headline-lg"
+              >
+                {t.upcoming.contactHeading}
+              </h2>
+              <p className="mt-md max-w-prose rounded-2xl border border-sage-surface/40 bg-card-white p-lg text-pretty font-body text-body-md text-on-surface-muted">
+                {t.upcoming.contactStatus}
+              </p>
+            </div>
+          </section>
+        </main>
+
+        <Footer />
+      </div>
+
+      <ProjectCaseStudyModal
+        project={selectedProject}
+        onClose={handleCloseModal}
+        triggerRef={modalTriggerRef}
+      />
+    </>
   );
 }

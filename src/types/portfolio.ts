@@ -40,6 +40,7 @@ export interface JourneyItem {
   organization: LocalizedValue<string>;
   description: LocalizedValue<string>;
   skills: string[];
+  githubUrl?: string;
   documentationImage?: string;
   documentationCaption?: LocalizedValue<string>;
 }
